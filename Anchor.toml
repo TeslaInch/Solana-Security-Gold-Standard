@@ -1,0 +1,81 @@
+[toolchain]
+anchor_version = "0.32.0"
+
+[features]
+resolution = true
+skip-lint = false
+
+[programs.localnet]
+# Pattern 01 - Missing Signer Check
+signer_check_vulnerable = "8F9ijbjy1LLLTnEtx9jv7D4i5J2oFSERivE1bZkLiL2v"
+signer_check_secure = "8F9ijbjy1LLLTnEtx9jv7D4i5J2oFSERivE1bZkLiL2v"
+
+# Pattern 02 - Missing Owner Validation
+owner_check_vulnerable = "8F9ijbjy1LLLTnEtx9jv7D4i5J2oFSERivE1bZkLiL2v"
+owner_check_secure = "8F9ijbjy1LLLTnEtx9jv7D4i5J2oFSERivE1bZkLiL2v"
+
+# Pattern 03 - Account Reinitialization
+reinit_vulnerable = "8F9ijbjy1LLLTnEtx9jv7D4i5J2oFSERivE1bZkLiL2v"
+reinit_secure = "8F9ijbjy1LLLTnEtx9jv7D4i5J2oFSERivE1bZkLiL2v"
+
+# Pattern 04 - Type Confusion
+type_confusion_vulnerable = "8F9ijbjy1LLLTnEtx9jv7D4i5J2oFSERivE1bZkLiL2v"
+type_confusion_secure = "8F9ijbjy1LLLTnEtx9jv7D4i5J2oFSERivE1bZkLiL2v"
+
+# Pattern 05 - Arithmetic Overflow
+overflow_vulnerable = "8F9ijbjy1LLLTnEtx9jv7D4i5J2oFSERivE1bZkLiL2v"
+overflow_secure = "8F9ijbjy1LLLTnEtx9jv7D4i5J2oFSERivE1bZkLiL2v"
+
+# Pattern 06 - Unsafe Account Closing
+closing_vulnerable = "8F9ijbjy1LLLTnEtx9jv7D4i5J2oFSERivE1bZkLiL2v"
+closing_secure = "8F9ijbjy1LLLTnEtx9jv7D4i5J2oFSERivE1bZkLiL2v"
+
+# Pattern 07 - Arbitrary CPI
+cpi_vulnerable = "8F9ijbjy1LLLTnEtx9jv7D4i5J2oFSERivE1bZkLiL2v"
+cpi_secure = "8F9ijbjy1LLLTnEtx9jv7D4i5J2oFSERivE1bZkLiL2v"
+
+# Pattern 08 - Duplicate Accounts
+duplicate_vulnerable = "8F9ijbjy1LLLTnEtx9jv7D4i5J2oFSERivE1bZkLiL2v"
+duplicate_secure = "8F9ijbjy1LLLTnEtx9jv7D4i5J2oFSERivE1bZkLiL2v"
+
+# Pattern 09 - Bump Seed Canonicalization
+bump_vulnerable = "8F9ijbjy1LLLTnEtx9jv7D4i5J2oFSERivE1bZkLiL2v"
+bump_secure = "8F9ijbjy1LLLTnEtx9jv7D4i5J2oFSERivE1bZkLiL2v"
+
+# Pattern 10 - PDA Sharing
+pda_vulnerable = "8F9ijbjy1LLLTnEtx9jv7D4i5J2oFSERivE1bZkLiL2v"
+pda_secure = "8F9ijbjy1LLLTnEtx9jv7D4i5J2oFSERivE1bZkLiL2v"
+
+[registry]
+url = "https://api.apr.dev"
+
+[provider]
+cluster = "Localnet"
+wallet = "~/.config/solana/id.json"
+
+[scripts]
+test = "yarn run ts-mocha -p ./tsconfig.json -t 1000000 tests/**/*.ts"
+
+[workspace]
+members = [
+    "programs/01-missing-signer-check/anchor/vulnerable",
+    "programs/01-missing-signer-check/anchor/secure",
+    "programs/02-missing-owner-validation/anchor/vulnerable",
+    "programs/02-missing-owner-validation/anchor/secure",
+    "programs/03-account-reinitialization/anchor/vulnerable",
+    "programs/03-account-reinitialization/anchor/secure",
+    "programs/04-type-confusion/anchor/vulnerable",
+    "programs/04-type-confusion/anchor/secure",
+    "programs/05-arithmetic-overflow/anchor/vulnerable",
+    "programs/05-arithmetic-overflow/anchor/secure",
+    "programs/06-unsafe-account-closing/anchor/vulnerable",
+    "programs/06-unsafe-account-closing/anchor/secure",
+    "programs/07-arbitrary-cpi/anchor/vulnerable",
+    "programs/07-arbitrary-cpi/anchor/secure",
+    "programs/08-duplicate-accounts/anchor/vulnerable",
+    "programs/08-duplicate-accounts/anchor/secure",
+    "programs/09-bump-seed-canonicalization/anchor/vulnerable",
+    "programs/09-bump-seed-canonicalization/anchor/secure",
+    "programs/10-pda-sharing/anchor/vulnerable",
+    "programs/10-pda-sharing/anchor/secure",
+]

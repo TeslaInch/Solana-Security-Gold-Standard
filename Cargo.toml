@@ -1,0 +1,81 @@
+[workspace]
+resolver = "2"
+members = [
+    # Pattern 01 - Missing Signer Check
+    "programs/01-missing-signer-check/anchor/vulnerable",
+    "programs/01-missing-signer-check/anchor/secure",
+    "programs/01-missing-signer-check/pinocchio/vulnerable",
+    "programs/01-missing-signer-check/pinocchio/secure",
+    
+    # Pattern 02 - Missing Owner Validation
+    "programs/02-missing-owner-validation/anchor/vulnerable",
+    "programs/02-missing-owner-validation/anchor/secure",
+    "programs/02-missing-owner-validation/pinocchio/vulnerable",
+    "programs/02-missing-owner-validation/pinocchio/secure",
+    
+    # Pattern 03 - Account Reinitialization
+    "programs/03-account-reinitialization/anchor/vulnerable",
+    "programs/03-account-reinitialization/anchor/secure",
+    "programs/03-account-reinitialization/pinocchio/vulnerable",
+    "programs/03-account-reinitialization/pinocchio/secure",
+    
+    # Pattern 04 - Type Confusion
+    "programs/04-type-confusion/anchor/vulnerable",
+    "programs/04-type-confusion/anchor/secure",
+    "programs/04-type-confusion/pinocchio/vulnerable",
+    "programs/04-type-confusion/pinocchio/secure",
+    
+    # Pattern 05 - Arithmetic Overflow
+    "programs/05-arithmetic-overflow/anchor/vulnerable",
+    "programs/05-arithmetic-overflow/anchor/secure",
+    "programs/05-arithmetic-overflow/pinocchio/vulnerable",
+    "programs/05-arithmetic-overflow/pinocchio/secure",
+    
+    # Pattern 06 - Unsafe Account Closing
+    "programs/06-unsafe-account-closing/anchor/vulnerable",
+    "programs/06-unsafe-account-closing/anchor/secure",
+    "programs/06-unsafe-account-closing/pinocchio/vulnerable",
+    "programs/06-unsafe-account-closing/pinocchio/secure",
+    
+    # Pattern 07 - Arbitrary CPI
+    "programs/07-arbitrary-cpi/anchor/vulnerable",
+    "programs/07-arbitrary-cpi/anchor/secure",
+    "programs/07-arbitrary-cpi/pinocchio/vulnerable",
+    "programs/07-arbitrary-cpi/pinocchio/secure",
+    
+    # Pattern 08 - Duplicate Accounts
+    "programs/08-duplicate-accounts/anchor/vulnerable",
+    "programs/08-duplicate-accounts/anchor/secure",
+    "programs/08-duplicate-accounts/pinocchio/vulnerable",
+    "programs/08-duplicate-accounts/pinocchio/secure",
+    
+    # Pattern 09 - Bump Seed Canonicalization
+    "programs/09-bump-seed-canonicalization/anchor/vulnerable",
+    "programs/09-bump-seed-canonicalization/anchor/secure",
+    "programs/09-bump-seed-canonicalization/pinocchio/vulnerable",
+    "programs/09-bump-seed-canonicalization/pinocchio/secure",
+    
+    # Pattern 10 - PDA Sharing
+    "programs/10-pda-sharing/anchor/vulnerable",
+    "programs/10-pda-sharing/anchor/secure",
+    "programs/10-pda-sharing/pinocchio/vulnerable",
+    "programs/10-pda-sharing/pinocchio/secure",
+    
+    # NOTE: tests/ is a separate workspace (run: cd tests && cargo test)
+]
+
+[workspace.dependencies]
+anchor-lang = "0.30.1"
+anchor-spl = "0.30.1"
+pinocchio = { version = "0.10", features = ["cpi"] }
+borsh = "1.5"
+
+[profile.release]
+overflow-checks = true
+lto = "fat"
+codegen-units = 1
+
+[profile.release.build-override]
+opt-level = 3
+incremental = false
+codegen-units = 1
